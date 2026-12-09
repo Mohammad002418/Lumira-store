@@ -1,0 +1,26 @@
+{
+  "name": "lumira-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lumira — curated electronics storefront (React + Tailwind CSS v4, built with esbuild).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "preview": "node scripts/serve.mjs dist 4173",
+    "test": "node tests/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-icons": "5.7.0",
+    "tailwindcss": "4.3.3"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

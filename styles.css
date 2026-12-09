@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* Lumira design tokens (same values as the reference design) */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-lumiraBlue: #1d63ff;
+  --color-lumiraBlueHover: #1550d6;
+  --color-lumiraNavy: #0a1f4d;
+  --color-lumiraNavySoft: #12306b;
+  --color-ink: #0f2a63;
+
+  /* No black anywhere: text, dark buttons and overlays use the brand's deep blue ink */
+  --color-slate-950: #081a42;
+  --color-slate-900: #0f2a63;
+  --color-slate-800: #1b3a7a;
+  --color-slate-700: #34508a;
+  --color-slate-600: #4b6597;
+  --color-slate-500: #6580ab;
+  --color-slate-400: #8ea2c4;
+  --color-studioCanvas: #f8fafc;
+  --color-studioBay: #f1f5f9;
+
+  --shadow-studio-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --shadow-studio-hover: 0 14px 34px -10px rgba(29, 99, 255, 0.16), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-blue-glow: 0 10px 25px -5px rgba(29, 99, 255, 0.35);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  /* keep anchored sections clear of the floating navbar */
+  #all-products, #footer-contact { scroll-margin-top: 104px; }
+  body {
+    background-color: #f8fafc;
+    color: #0f2a63;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body ::selection { background: #1d63ff; color: #fff; }
+  button:not(:disabled), [role="button"]:not(:disabled), select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid #1d63ff; outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* Subtle studio dot grid for the hero */
+.hero-midnight {
+  background:
+    radial-gradient(60% 55% at 78% 40%, rgba(37, 99, 235, 0.22), transparent 70%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(135deg, #071226 0%, #0c1d3e 100%);
+  background-size: auto, 48px 48px, 48px 48px, auto;
+}
+
+/* Neon grid panel behind the hero hardware */
+.hero-visual-panel {
+  background:
+    radial-gradient(70% 70% at 50% 55%, rgba(56, 189, 248, 0.30), transparent 70%),
+    linear-gradient(to right, rgba(125, 211, 252, 0.10) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.10) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(15, 30, 66, 0.95), rgba(30, 27, 75, 0.85));
+  background-size: auto, 28px 28px, 28px 28px, auto;
+}
+
+/* Glassmorphic sticky header */
+.glass-header {
+  background: linear-gradient(180deg, rgba(10, 29, 74, 0.98), rgba(12, 34, 84, 0.96));
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* One light "studio bay" behind every product photo, so no photo sits on a mismatched background */
+.studio-bay-surface {
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f5f9 78%, #e8eef5 100%);
+}
+
+.product-card:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 24px 48px -12px rgba(37, 99, 235, 0.18), 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes lumira-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lumira-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.anim-fade-up { animation: lumira-fade-up 0.22s ease-out both; }
+.anim-slide-in { animation: lumira-slide-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ───────────── Motion ───────────── */
+@keyframes lumira-rise { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+@keyframes lumira-card-in { from { opacity: 0; translate: 48px 0; scale: 0.95; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes lumira-drop { from { opacity: 0; translate: 0 -24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes lumira-float { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -12px; rotate: -0.6deg; } }
+@keyframes lumira-orb-a { 0%, 100% { translate: 0 0; scale: 1; } 50% { translate: 60px 40px; scale: 1.15; } }
+@keyframes lumira-orb-b { 0%, 100% { translate: 0 0; scale: 1; } 50% { translate: -70px -30px; scale: 1.1; } }
+@keyframes lumira-shine { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes lumira-sheen { 0% { translate: -130% 0; } 60%, 100% { translate: 230% 0; } }
+@keyframes lumira-pop { 0% { scale: 1; } 40% { scale: 1.5; } 100% { scale: 1; } }
+@keyframes lumira-grid-pan { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 48px 48px, 48px 48px, 0 0; } }
+
+.rise { animation: lumira-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+.card-in { animation: lumira-card-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both; }
+.header-drop { animation: lumira-drop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.float { animation: lumira-float 6s ease-in-out infinite; }
+.orb-a { animation: lumira-orb-a 14s ease-in-out infinite; }
+.orb-b { animation: lumira-orb-b 17s ease-in-out infinite; }
+.text-shine { background-size: 200% auto; animation: lumira-shine 5s linear infinite; }
+.pop { animation: lumira-pop 0.35s ease-out; }
+.hero-grid-pan { background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 48px 48px; animation: lumira-grid-pan 10s linear infinite; -webkit-mask-image: radial-gradient(80% 80% at 60% 40%, #000 30%, transparent 100%); mask-image: radial-gradient(80% 80% at 60% 40%, #000 30%, transparent 100%); }
+.btn-sheen { position: relative; overflow: hidden; }
+.btn-sheen::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent); animation: lumira-sheen 3.6s ease-in-out infinite; pointer-events: none; }
+
+/* scroll reveal (uses the independent `translate` property so it never fights the 3D tilt transform) */
+.reveal { opacity: 0; translate: 0 28px; transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--d, 0ms); }
+.reveal.is-in { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .card-in, .header-drop, .float, .orb-a, .orb-b, .text-shine, .pop, .hero-grid-pan, .btn-sheen::after { animation: none !important; }
+  .reveal { opacity: 1; translate: none; transition: none; }
+}
