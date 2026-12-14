@@ -5,7 +5,7 @@
   "description": "Lumira — curated electronics storefront (React + Tailwind CSS v4, built with esbuild).",
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node build.mjs",
     "dev": "node scripts/dev.mjs",
     "preview": "node scripts/serve.mjs dist 4173",
     "test": "node tests/e2e.mjs"
