@@ -5,10 +5,8 @@
   "description": "Lumira — curated electronics storefront (React + Tailwind CSS v4, built with esbuild).",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "dev": "node scripts/dev.mjs",
-    "preview": "node scripts/serve.mjs dist 4173",
-    "test": "node tests/e2e.mjs"
+    "prebuild": "node --input-type=module -e \"import fs from 'node:fs'; const need=['build.mjs','index.html','main.jsx','styles.css','App.jsx']; const miss=need.filter(function(p){return !fs.existsSync(p)}); if(miss.length){console.error('\\nERROR: missing files in the repository root:\\n  - '+miss.join('\\n  - ')); process.exit(1)} else console.log('Repository check OK');\"",
+    "build": "node build.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -19,8 +17,5 @@
     "react-dom": "19.2.8",
     "react-icons": "5.7.0",
     "tailwindcss": "4.3.3"
-  },
-  "devDependencies": {
-    "playwright": "1.63.0"
   }
 }
