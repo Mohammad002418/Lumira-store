@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+import { serve } from '../scripts/serve.mjs';
+const s = await serve('dist', 4186); const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+const p = await (await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
+await p.goto('http://localhost:4186/'); await p.waitForSelector('[data-testid="product-card"]'); await p.waitForTimeout(900);
+const O = '/home/claude/out2/';
+await p.screenshot({ path: O + 'Lumira-9-search-header-closed.png' });
+await p.getByRole('button', { name: 'Open search' }).tap(); await p.waitForTimeout(600);
+await p.screenshot({ path: O + 'Lumira-10-search-open.png' });
+await p.locator('input[aria-label="Search products (mobile)"]').fill('sony'); await p.waitForTimeout(400);
+await p.screenshot({ path: O + 'Lumira-11-search-results.png' });
+await p.locator('input[aria-label="Search products (mobile)"]').fill('xbx'); await p.waitForTimeout(400);
+await p.screenshot({ path: O + 'Lumira-12-search-typo.png' });
+await p.locator('input[aria-label="Search products (mobile)"]').fill('zzzz'); await p.waitForTimeout(400);
+await p.screenshot({ path: O + 'Lumira-13-search-empty.png' });
+await b.close(); s.close();
