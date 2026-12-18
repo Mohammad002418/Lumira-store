@@ -11,17 +11,14 @@ export default function Header() {
   const closeSearch = useCallback(() => setSearchOpen(false), []);
   const typingTimer = useRef(null);
 
-  // Professional bar behaviour: compact + shadow after the page starts scrolling, plus a thin reading-progress line
+  // Professional bar behaviour: compact + shadow after the page starts scrolling
   const [scrolled, setScrolled] = useState(false);
-  const progressRef = useRef(null);
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
       const y = window.scrollY;
       setScrolled((prev) => (prev === y > 8 ? prev : y > 8));
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     update();
@@ -68,7 +65,7 @@ export default function Header() {
   return (
     <header
       data-scrolled={scrolled ? 'true' : 'false'}
-      className={`header-drop fixed top-0 inset-x-0 z-40 glass-header border-b border-white/10 transition-shadow duration-300 ${scrolled ? 'shadow-[0_10px_30px_-12px_rgba(2,10,40,0.65)]' : 'shadow-none'}`}
+      className={`header-drop fixed top-0 inset-x-0 z-40 glass-header transition-shadow duration-300 ${scrolled ? 'shadow-[0_10px_30px_-12px_rgba(2,10,40,0.65)]' : 'shadow-none'}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`flex items-center justify-between gap-2 sm:gap-4 transition-[height] duration-300 ${scrolled ? 'h-14 lg:h-16' : 'h-16 lg:h-[72px]'}`}>
@@ -165,9 +162,6 @@ export default function Header() {
             <button type="button" onClick={goContact} className="flex-1 min-h-11 rounded-xl bg-white/5 text-slate-200 text-xs font-semibold">Contact</button>
           </div>
         )}
-      </div>
-      <div aria-hidden="true" className="absolute left-0 right-0 -bottom-px h-[2px] bg-white/5">
-        <div ref={progressRef} className="h-full origin-left bg-linear-to-r from-lumiraBlue via-sky-400 to-cyan-400" style={{ transform: 'scaleX(0)', transition: 'transform 120ms linear' }} />
       </div>
       <SearchPanel open={searchOpen} onClose={closeSearch} />
     </header>

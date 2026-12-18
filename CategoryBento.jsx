@@ -26,7 +26,7 @@ export default function CategoryBento() {
           <h2 id="shop-by-category" className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Shop by category</h2>
           <p className="text-sm text-slate-500 mt-1">Explore {CATEGORIES.length} curated hardware departments</p>
         </div>
-        <button type="button" onClick={() => selectCategoryAndScroll('All')} className="text-xs font-semibold text-lumiraBlue hover:text-lumiraBlueHover flex items-center gap-1">
+        <button type="button" onClick={() => selectCategoryAndScroll('All')} className="text-xs font-semibold text-lumiraBlue hover:text-lumiraBlueHover flex items-center gap-1 min-h-11 pl-3 -mr-1">
           <span>View all {PRODUCTS.length} items</span>
           <LuChevronRight className="w-4 h-4" />
         </button>

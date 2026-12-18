@@ -28,19 +28,26 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
   /* keep anchored sections clear of the floating navbar */
   #all-products, #footer-contact { scroll-margin-top: 104px; }
   body {
     background-color: #f8fafc;
     color: #0f2a63;
-    overflow-x: hidden;
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
   body ::selection { background: #1d63ff; color: #fff; }
   button:not(:disabled), [role="button"]:not(:disabled), select { cursor: pointer; }
+  /* touch: no double-tap zoom delay on controls, instant press feedback */
+  a, button, [role="button"], select, summary, label { touch-action: manipulation; }
+  button:not(:disabled):active, a[role="button"]:active { transform: scale(0.97); transition: transform 90ms ease-out; }
+  input, textarea, select { font-size: max(16px, 1em); } /* stops iOS from zooming into fields */
+  img { max-width: 100%; }
   button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 2px solid #1d63ff; outline-offset: 2px; }
   input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
@@ -133,3 +140,9 @@
   .rise, .card-in, .header-drop, .float, .orb-a, .orb-b, .text-shine, .pop, .hero-grid-pan, .btn-sheen::after { animation: none !important; }
   .reveal { opacity: 1; translate: none; transition: none; }
 }
+
+/* iPhone notch / home-indicator safe areas */
+.glass-header { padding-top: env(safe-area-inset-top); }
+footer { padding-bottom: env(safe-area-inset-bottom); }
+.overlay-safe { padding-bottom: env(safe-area-inset-bottom); }
+@media (max-width: 359px) { html { font-size: 15px; } }

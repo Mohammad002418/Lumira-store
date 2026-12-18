@@ -43,8 +43,8 @@ export default function Catalog() {
             onClick={() => setInStockOnly(!inStockOnly)}
             aria-pressed={inStockOnly}
             className={inStockOnly
-              ? 'px-3.5 py-2 rounded-full bg-emerald-50 border border-emerald-300 text-xs font-semibold text-emerald-800 transition-all flex items-center gap-1.5'
-              : 'px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:border-lumiraBlue/50 text-xs font-semibold text-slate-600 transition-all flex items-center gap-1.5'}
+              ? 'px-3.5 py-2.5 min-h-10 rounded-full bg-emerald-50 border border-emerald-300 text-xs font-semibold text-emerald-800 transition-all flex items-center gap-1.5'
+              : 'px-3.5 py-2.5 min-h-10 rounded-full bg-white border border-slate-200 hover:border-lumiraBlue/50 text-xs font-semibold text-slate-600 transition-all flex items-center gap-1.5'}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
             <span>Available Now</span>
@@ -56,7 +56,7 @@ export default function Catalog() {
               id="sort-select"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-full pl-4 pr-9 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-lumiraBlue"
+              className="appearance-none bg-white border border-slate-200 hover:border-slate-300 rounded-full pl-4 pr-9 py-2.5 min-h-10 text-xs font-semibold text-slate-700 focus:outline-none focus:border-lumiraBlue"
             >
               {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
             </select>
@@ -74,7 +74,7 @@ export default function Catalog() {
               type="button"
               onClick={() => setCategory(tab)}
               aria-pressed={active}
-              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${active ? 'bg-lumiraBlue text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900'}`}
+              className={`px-4 py-2.5 min-h-10 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${active ? 'bg-lumiraBlue text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900'}`}
             >
               {tab}
             </button>
