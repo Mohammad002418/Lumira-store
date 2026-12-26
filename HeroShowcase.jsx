@@ -61,11 +61,24 @@ export default function HeroShowcase({ product }) {
             <p className="text-sm text-slate-300/90 mt-2 leading-relaxed">{product.specs}</p>
           </div>
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Clear Price</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">Bundle Price</span>
+              {product.discountPercent && (
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase tracking-widest">
+                  {product.discountPercent}% OFF
+                </span>
+              )}
+            </div>
             <div className="flex items-baseline gap-2">
               <span data-testid="hero-price" className="font-display text-3xl font-extrabold text-white">{formatUsd(product.price)}</span>
               <span className="text-xs font-bold text-cyan-400">USD</span>
+              {product.originalPrice && (
+                <span className="text-sm font-medium text-slate-400 line-through decoration-slate-500">{formatUsd(product.originalPrice)}</span>
+              )}
             </div>
+            {product.savings && (
+              <div className="mt-1 text-xs font-semibold text-emerald-300">You save {formatUsd(product.savings)} USD</div>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button

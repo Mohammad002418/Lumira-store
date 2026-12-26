@@ -29,7 +29,26 @@ export const ALL_PRODUCTS = [
   { id: 'noise-cancelling-headphone-sony', name: 'Noise Cancelling Headphone (Sony)', category: 'Headphones', price: 1199, comingSoon: false, image: img('noise-cancelling-headphone-sony'), specs: 'WH-1000XM5 • 8-Mic Auto NC Optimizer • 30H Playback' },
   { id: 'dslr-camera-sony-alpha', name: 'DSLR Camera (Sony Alpha)', category: 'Cameras', price: 5499, comingSoon: false, image: img('dslr-camera-sony-alpha'), specs: '33MP Full-Frame Exmor R • 4K 60p 10-Bit • FE Lens Kit' },
   { id: 'gaming-monitor-asus', name: 'Gaming Monitor (ASUS)', category: 'Computers', price: 1499, comingSoon: false, image: img('gaming-monitor-asus'), specs: '27" Fast IPS QHD • 180Hz • 1ms GTG • G-SYNC Compatible' },
-  { id: 'technology-starter-bundle', name: 'Technology Starter Bundle', category: 'Bundles', hidden: true, price: 1899, comingSoon: false, image: img('technology-starter-bundle'), specs: 'Wireless ANC Headphones + Smart Watch + GaN Fast Dock' },
+  {
+    id: 'technology-starter-bundle',
+    name: 'Premium Technology Bundle',
+    category: 'Bundles',
+    hidden: true,
+    price: 2589,
+    originalPrice: 3047,
+    discountPercent: 15,
+    savings: 458,
+    comingSoon: false,
+    image: img('technology-starter-bundle'),
+    tagline: 'Upgrade your lifestyle with three premium technology essentials in one exclusive bundle!',
+    specs: 'Premium Wireless ANC Earbuds + High-Performance Laptop + Professional Mirrorless Camera',
+    highlights: [
+      { icon: '🎧', title: 'Premium Wireless ANC Earbuds', text: 'Immersive sound with advanced active noise cancellation.' },
+      { icon: '💻', title: 'High-Performance Laptop', text: 'Powerful performance for professional work, creativity, and entertainment.' },
+      { icon: '📸', title: 'Professional Mirrorless Camera', text: 'Capture stunning photos and high-quality videos with exceptional detail.' },
+    ],
+    closing: 'Premium quality. Exceptional performance. One incredible bundle!',
+  },
 ];
 
 // What shoppers see in the grid, category tiles, counters and search

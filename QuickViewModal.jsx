@@ -32,13 +32,37 @@ export default function QuickViewModal() {
                   {product.comingSoon ? (
                     <span className="text-sm font-semibold text-amber-600">Price coming soon</span>
                   ) : (
-                    <span className="font-display text-2xl font-extrabold text-lumiraBlue">{formatUsd(product.price)}</span>
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                      <span className="font-display text-2xl font-extrabold text-lumiraBlue">{formatUsd(product.price)}</span>
+                      {product.originalPrice && (
+                        <span className="text-sm font-medium text-slate-400 line-through">{formatUsd(product.originalPrice)}</span>
+                      )}
+                      {product.discountPercent && (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold uppercase tracking-wider">{product.discountPercent}% OFF</span>
+                      )}
+                    </div>
+                  )}
+                  {product.savings && !product.comingSoon && (
+                    <div className="mt-1 text-xs font-semibold text-emerald-600">You save {formatUsd(product.savings)} USD</div>
                   )}
                 </div>
+                {product.tagline && <p className="mt-3 text-sm text-slate-600">{product.tagline}</p>}
                 <div className="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Key Specifications</div>
-                  <p className="text-sm text-slate-700 font-medium">{product.specs}</p>
+                  {product.highlights ? (
+                    <ul className="space-y-2">
+                      {product.highlights.map((h) => (
+                        <li key={h.title} className="text-sm text-slate-700">
+                          <span aria-hidden="true">{h.icon}</span> <span className="font-semibold">{h.title}</span>
+                          <span className="block text-xs text-slate-500 ml-6">{h.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-slate-700 font-medium">{product.specs}</p>
+                  )}
                 </div>
+                {product.closing && <p className="mt-3 text-xs font-semibold text-slate-600">{product.closing}</p>}
                 <ul className="mt-4 space-y-2 text-xs text-slate-500">
                   <li className="flex items-center gap-2"><LuCheck className="w-4 h-4 text-lumiraBlue shrink-0" /> Official 24-Month Manufacturer Warranty</li>
                   <li className="flex items-center gap-2"><LuCheck className="w-4 h-4 text-lumiraBlue shrink-0" /> Clear USD pricing • estimated sales tax shown in basket</li>

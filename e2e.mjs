@@ -127,7 +127,7 @@ try {
     const tests = { 'macbook 15': 2, 'iphone': 1, 'iPhon': 1, 'ipone': 1, 'laptops': 4, 'laptop': 4, 'headphone': 5, 'galaxy s25': 1, 'watch': 3, 'sony': 3, '15 macbook': 2, 'pixel': 1, 'controller': 1 };
     for (const [q, min] of Object.entries(tests)) ok(find(q).length >= min, `"${q}" finds at least ${min} (${find(q).length})`);
     ok(find('zzzzqq').length === 0, 'nonsense finds nothing');
-    ok(!PRODUCTS.some((p) => /bundle/i.test(p.name)), 'Technology Starter Bundle is not in the shop grid');
+    ok(!PRODUCTS.some((p) => /bundle/i.test(p.name)), 'Premium Technology Bundle is not in the shop grid');
     const { page, ctx } = await newPage(browser, 'http://localhost:4180/', { width: 1280, height: 900 }, []);
     await page.getByRole('group', { name: 'Filter by category' }).getByRole('button', { name: /^Phones/ }).click();
     await page.getByRole('button', { name: 'Available Now' }).click();
@@ -260,7 +260,7 @@ try {
     ok(!/Official KSA Warranty|Electronics store/i.test(text), 'removed badge not present');
     const firstEl = await page.evaluate(() => document.querySelector('#top h1').parentElement.firstElementChild.tagName);
     ok(firstEl === 'H1', 'nothing above the hero headline (no eyebrow badge)');
-    ok((await page.locator('[data-testid="hero-price"]').textContent()).trim() === '$1,899', 'hero price in USD ($1,899)');
+    ok((await page.locator('[data-testid="hero-price"]').textContent()).trim() === '$2,589', 'hero price in USD ($2,589)');
     const prices = await page.$$eval('[data-testid="product-card"] .font-display.text-lg', (els) => els.map((e) => e.textContent.trim()));
     ok(prices.length > 10 && prices.every((p) => /^\$[\d,]+$/.test(p)), 'every card price formatted $X,XXX');
     ok((await page.locator('[data-testid="store-location"]').textContent()).trim() === 'USA, Los Angeles', 'footer location is USA, Los Angeles');
