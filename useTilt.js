@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-// Mouse-tracking 3D tilt + cursor spotlight. Mouse only (touch scrolls normally); off for reduced-motion users.
+// 3D tilt + spotlight. Mouse hover, and touch/pen drag on phones (touch-action: pan-y keeps vertical scrolling working).
+// Off for reduced-motion users.
 export function useTilt({ max = 6, perspective = 1000, lift = 0 } = {}) {
   const ref = useRef(null);
   const [s, setS] = useState({ rx: 0, ry: 0, x: 0, y: 0, on: false });
@@ -16,7 +17,7 @@ export function useTilt({ max = 6, perspective = 1000, lift = 0 } = {}) {
   }, []);
 
   const onPointerMove = useCallback((e) => {
-    if (!enabled || e.pointerType !== 'mouse' || !ref.current) return;
+    if (!enabled || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
     if (!r.width || !r.height) return;
     const x = e.clientX - r.left;
@@ -36,6 +37,7 @@ export function useTilt({ max = 6, perspective = 1000, lift = 0 } = {}) {
       ? 'transform 0.1s ease-out, border-color 0.3s ease, box-shadow 0.3s ease'
       : 'transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s ease, box-shadow 0.3s ease',
     willChange: 'transform',
+    touchAction: 'pan-y',
   };
 
   return { ref, handlers: { onPointerMove, onPointerLeave }, style, spot: s };
